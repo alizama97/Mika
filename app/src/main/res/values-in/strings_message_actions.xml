@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">Terjemahkan</string>
+    <string name="msg_translate_prompt">Terjemahkan teks kutipan ke bahasa Indonesia.</string>
+    <string name="msg_calendar">Tambahkan ke kalender</string>
+    <string name="msg_no_calendar">Aplikasi kalender tidak ditemukan</string>
+    <string name="msg_explain">Jelaskan bertahap</string>
+    <string name="msg_explain_prompt">Jelaskan teks kutipan secara bertahap untuk mahasiswa pemrograman. Jika ada kode, jelaskan fungsi tiap bagian.</string>
+    <string name="msg_bugs">Cari kesalahan</string>
+    <string name="msg_bugs_prompt">Cari kesalahan pada teks atau kode kutipan. Jelaskan masing-masing dan cara memperbaikinya.</string>
+    <string name="msg_quiz">Uji saya</string>
+    <string name="msg_quiz_prompt">Ajukan 3 pertanyaan tentang teks kutipan, satu per satu, lalu koreksi jawaban saya.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">ترجمه</string>
+    <string name="msg_translate_prompt">متن نقل‌شده را به فارسی ترجمه کن.</string>
+    <string name="msg_calendar">افزودن به تقویم</string>
+    <string name="msg_no_calendar">برنامهٔ تقویم پیدا نشد</string>
+    <string name="msg_explain">توضیح گام‌به‌گام</string>
+    <string name="msg_explain_prompt">متن نقل‌شده را برای یک دانشجوی برنامه‌نویسی گام‌به‌گام توضیح بده. اگر کد دارد، کار هر بخش را بگو.</string>
+    <string name="msg_bugs">یافتن خطاها</string>
+    <string name="msg_bugs_prompt">خطاهای متن یا کد نقل‌شده را پیدا کن، هر کدام را توضیح بده و راه رفع آن را نشان بده.</string>
+    <string name="msg_quiz">از من امتحان بگیر</string>
+    <string name="msg_quiz_prompt">دربارهٔ متن نقل‌شده ۳ سؤال، یکی‌یکی، بپرس و پاسخ‌هایم را تصحیح کن.</string>
+</resources>

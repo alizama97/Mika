@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">Terjime qilish</string>
+    <string name="msg_translate_prompt">Neqil keltürülgen tëkistni Uyghurchigha terjime qil.</string>
+    <string name="msg_calendar">Kaléndargha qoshush</string>
+    <string name="msg_no_calendar">Kaléndar ëpi tëpilmidi</string>
+    <string name="msg_explain">Qedemmuqedem chüshendürüsh</string>
+    <string name="msg_explain_prompt">Neqil keltürülgen mezmunni qedemmuqedem chüshendür.</string>
+    <string name="msg_bugs">Xataliq izdesh</string>
+    <string name="msg_bugs_prompt">Neqil keltürülgen tëkist yaki koddiki xataliqlarni tëpip, qandaq tüzitishni körset.</string>
+    <string name="msg_quiz">Mëni sinap baq</string>
+    <string name="msg_quiz_prompt">Neqil keltürülgen mezmun toghruluq 3 soal sora, her qëtimda birdin.</string>
+</resources>

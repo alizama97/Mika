@@ -802,6 +802,14 @@ fun ChatScreen(
             val canEdit = input.isBlank() && ui.quote == null && ui.attachments.isEmpty() && !ui.importing
             val branchTurn = vm.branchTurn(m.key)
             val retryTurn = vm.retryTurn(m.key)
+            // Quotes the message and drafts the request; the user reviews it and presses send.
+            fun askAbout(target: MessageTarget, prompt: Int) {
+                menuHost.quote(target.from, target.text)
+                val draft = vm.ui.value.input.trimEnd()
+                val request = context.getString(prompt)
+                vm.input(if (draft.isEmpty()) request else draft + "\n" + request)
+                editRequest++
+            }
             val editableUser = vm.editableTurn(m.key)
             MessageMenu(
                 m, progress = { lift.value },
@@ -809,6 +817,13 @@ fun ChatScreen(
                     closeMenu { saveTaskPrompt = m.text }
                 }) else null,
                 onCopy = { closeMenu { copyMessage(context, m.text) } },
+                onTranslate = { closeMenu { askAbout(m, R.string.msg_translate_prompt) } },
+                onCalendar = { closeMenu { addToCalendar(context, m.text) } },
+                onExplain = { closeMenu { askAbout(m, R.string.msg_explain_prompt) } },
+                onFindErrors = { closeMenu { askAbout(m, R.string.msg_bugs_prompt) } },
+                onQuiz = { closeMenu { askAbout(m, R.string.msg_quiz_prompt) } },
+                onShare = { closeMenu { shareMessage(context, m.text) } },
+                onSearch = webSearchQuery(m.text)?.let { query -> { closeMenu { searchWeb(context, query) } } },
                 onRead = if (canSpeak && m.text.isNotBlank() && readableReply(ui.exchanges, m.key)) ({
                     closeMenu { vm.speak(m.text) }
                 }) else null,

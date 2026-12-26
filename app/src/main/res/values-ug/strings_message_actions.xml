@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">تەرجىمە قىلىش</string>
+    <string name="msg_translate_prompt">نەقىل كەلتۈرۈلگەن تېكىستنى ئۇيغۇرچىغا تەرجىمە قىل.</string>
+    <string name="msg_calendar">كالېندارغا قوشۇش</string>
+    <string name="msg_no_calendar">كالېندار ئەپى تېپىلمىدى</string>
+    <string name="msg_explain">قەدەممۇقەدەم چۈشەندۈرۈش</string>
+    <string name="msg_explain_prompt">نەقىل كەلتۈرۈلگەن مەزمۇننى قەدەممۇقەدەم چۈشەندۈر.</string>
+    <string name="msg_bugs">خاتالىق ئىزدەش</string>
+    <string name="msg_bugs_prompt">نەقىل كەلتۈرۈلگەن تېكىست ياكى كودتىكى خاتالىقلارنى تېپىپ، قانداق تۈزىتىشنى كۆرسەت.</string>
+    <string name="msg_quiz">مېنى سىناپ باق</string>
+    <string name="msg_quiz_prompt">نەقىل كەلتۈرۈلگەن مەزمۇن توغرۇلۇق 3 سوئال سورا، ھەر قېتىمدا بىردىن.</string>
+</resources>

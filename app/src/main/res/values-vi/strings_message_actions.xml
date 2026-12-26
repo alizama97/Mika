@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">Dịch</string>
+    <string name="msg_translate_prompt">Dịch đoạn được trích sang tiếng Việt.</string>
+    <string name="msg_calendar">Thêm vào lịch</string>
+    <string name="msg_no_calendar">Không tìm thấy ứng dụng lịch</string>
+    <string name="msg_explain">Giải thích từng bước</string>
+    <string name="msg_explain_prompt">Giải thích từng bước đoạn được trích cho sinh viên lập trình. Nếu có mã, hãy cho biết mỗi phần làm gì.</string>
+    <string name="msg_bugs">Tìm lỗi</string>
+    <string name="msg_bugs_prompt">Tìm lỗi trong đoạn văn hoặc mã được trích. Giải thích từng lỗi và cách sửa.</string>
+    <string name="msg_quiz">Đố tôi</string>
+    <string name="msg_quiz_prompt">Hỏi tôi 3 câu về đoạn được trích, mỗi lần một câu, và sửa câu trả lời của tôi.</string>
+</resources>

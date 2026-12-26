@@ -1,6 +1,8 @@
 package com.wangzan101.mika.chat.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -205,7 +207,7 @@ internal fun LongPressMenu(
         val rowW = bounds.width.roundToInt().coerceIn(0, w)
         val lifted = measurables[0].measure(Constraints(minWidth = rowW, maxWidth = rowW, maxHeight = (h / 2).coerceAtLeast(0)))
         val menuW = min(MenuWidth.roundToPx(), w).coerceAtLeast(0)
-        val menu = measurables[1].measure(Constraints(minWidth = menuW, maxWidth = menuW, maxHeight = h))
+        val menu = measurables[1].measure(Constraints(minWidth = menuW, maxWidth = menuW, maxHeight = h * 2 / 3))
         layout(w, h) {
             // 那一行的位置是窗口坐标;这一层不一定从窗口左上角开始(没有铺到系统栏底下时)
             val origin = coordinates?.positionInWindow() ?: Offset.Zero
@@ -251,7 +253,8 @@ private fun MenuCard(content: @Composable () -> Unit) {
         Modifier.floatShadow(c, MikaShapes.Card).clip(MikaShapes.Card)
             .background(c.surface)
             .border(0.5.dp, c.edge, MikaShapes.Card)
-            .semantics { popup() },
+            .semantics { popup() }
+            .verticalScroll(rememberScrollState()),
     ) { content() }
 }
 

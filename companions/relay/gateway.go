@@ -97,10 +97,11 @@ func (g *gateway) limited(r *http.Request, category string, count int) bool {
 			delete(g.limits, k)
 		}
 	}
-	if len(g.limits) >= 1024 {
+	v, known := g.limits[key]
+	// A full table turns away new callers only; those already counted keep their own budget.
+	if !known && len(g.limits) >= 1024 {
 		return true
 	}
-	v := g.limits[key]
 	if v.Until.IsZero() {
 		v.Until = now.Add(time.Minute)
 	}

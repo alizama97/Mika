@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">Çevir</string>
+    <string name="msg_translate_prompt">Alıntılanan metni Türkçeye çevir.</string>
+    <string name="msg_calendar">Takvime ekle</string>
+    <string name="msg_no_calendar">Takvim uygulaması bulunamadı</string>
+    <string name="msg_explain">Adım adım açıkla</string>
+    <string name="msg_explain_prompt">Alıntılanan metni bir programlama öğrencisine adım adım açıkla. Kod varsa her bölümün ne yaptığını anlat.</string>
+    <string name="msg_bugs">Hataları bul</string>
+    <string name="msg_bugs_prompt">Alıntılanan metin veya koddaki hataları bul. Her birini açıkla ve nasıl düzeltileceğini göster.</string>
+    <string name="msg_quiz">Beni sına</string>
+    <string name="msg_quiz_prompt">Alıntılanan metinle ilgili teker teker 3 soru sor ve cevaplarımı düzelt.</string>
+</resources>

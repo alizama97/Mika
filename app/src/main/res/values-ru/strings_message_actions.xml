@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">Перевести</string>
+    <string name="msg_translate_prompt">Переведи цитируемый текст на русский.</string>
+    <string name="msg_calendar">Добавить в календарь</string>
+    <string name="msg_no_calendar">Приложение календаря не найдено</string>
+    <string name="msg_explain">Объяснить по шагам</string>
+    <string name="msg_explain_prompt">Объясни цитируемый текст по шагам для начинающего программиста. Если есть код, объясни, что делает каждая часть.</string>
+    <string name="msg_bugs">Найти ошибки</string>
+    <string name="msg_bugs_prompt">Найди ошибки в цитируемом тексте или коде. Объясни каждую и покажи, как исправить.</string>
+    <string name="msg_quiz">Проверь меня</string>
+    <string name="msg_quiz_prompt">Задай мне 3 вопроса по цитируемому тексту, по одному, и исправляй мои ответы.</string>
+</resources>

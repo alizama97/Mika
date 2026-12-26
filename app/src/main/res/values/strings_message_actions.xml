@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">Translate</string>
+    <string name="msg_translate_prompt">Translate the quoted text into English.</string>
+    <string name="msg_calendar">Add to calendar</string>
+    <string name="msg_no_calendar">No calendar app found</string>
+    <string name="msg_explain">Explain step by step</string>
+    <string name="msg_explain_prompt">Explain the quoted text step by step, for a programming student. If it contains code, explain what each part does.</string>
+    <string name="msg_bugs">Find errors</string>
+    <string name="msg_bugs_prompt">Look for errors in the quoted text or code. Explain each one and show how to fix it.</string>
+    <string name="msg_quiz">Quiz me</string>
+    <string name="msg_quiz_prompt">Ask me 3 questions about the quoted text, one at a time, and correct my answers.</string>
+</resources>

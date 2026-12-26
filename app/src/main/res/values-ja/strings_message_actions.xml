@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">翻訳</string>
+    <string name="msg_translate_prompt">引用した文章を日本語に翻訳してください。</string>
+    <string name="msg_calendar">カレンダーに追加</string>
+    <string name="msg_no_calendar">カレンダーアプリが見つかりません</string>
+    <string name="msg_explain">順を追って説明</string>
+    <string name="msg_explain_prompt">引用した内容を、プログラミングを学ぶ学生向けに順を追って説明してください。コードがあれば各部分の役割も説明してください。</string>
+    <string name="msg_bugs">誤りを探す</string>
+    <string name="msg_bugs_prompt">引用した文章やコードの誤りを探し、それぞれ説明して直し方を示してください。</string>
+    <string name="msg_quiz">クイズを出して</string>
+    <string name="msg_quiz_prompt">引用した内容について3問、1問ずつ出題して、私の答えを添削してください。</string>
+</resources>

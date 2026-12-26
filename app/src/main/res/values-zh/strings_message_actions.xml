@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">翻译</string>
+    <string name="msg_translate_prompt">把引用的内容翻译成中文。</string>
+    <string name="msg_calendar">添加到日历</string>
+    <string name="msg_no_calendar">未找到日历应用</string>
+    <string name="msg_explain">逐步讲解</string>
+    <string name="msg_explain_prompt">面向编程学习者,逐步讲解引用的内容。如果有代码,请说明每一部分的作用。</string>
+    <string name="msg_bugs">查找错误</string>
+    <string name="msg_bugs_prompt">检查引用的文字或代码中的错误,逐一说明并给出修改方法。</string>
+    <string name="msg_quiz">考考我</string>
+    <string name="msg_quiz_prompt">就引用的内容问我 3 个问题,一次一个,并批改我的回答。</string>
+</resources>

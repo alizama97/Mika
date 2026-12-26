@@ -63,20 +63,39 @@ func main() {
 	}
 	g := newGateway(base, strings.TrimSpace(string(key)), s)
 	g.trustProxy = *trustProxy
-	srv := &http.Server{Addr: *listen, Handler: g, ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 90 * time.Second, MaxHeaderBytes: 16 << 10}
+	srv := &http.Server{Handler: g, ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 90 * time.Second, MaxHeaderBytes: 16 << 10}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	ln, err := net.Listen("tcp", *listen)
+	if err != nil {
+		log.Fatal(err)
+	}
+	log.Printf("Mika relay listening on %s", *listen)
+	if err = serve(ctx, srv, ln, g.disconnect); err != nil {
+		log.Fatal(err)
+	}
+}
+
+// serve runs srv until ctx ends. Serve returns as soon as Shutdown starts, so it also
+// waits for Shutdown to finish; otherwise the process would exit with replies unsent.
+func serve(ctx context.Context, srv *http.Server, ln net.Listener, beforeShutdown func()) error {
+	ctx, stop := context.WithCancel(ctx)
+	defer stop()
+	stopped := make(chan struct{})
 	go func() {
+		defer close(stopped)
 		<-ctx.Done()
-		g.disconnect()
+		beforeShutdown()
 		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		_ = srv.Shutdown(shutdown)
 	}()
-	log.Printf("Mika relay listening on %s", *listen)
-	if err = srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
-		log.Fatal(err)
+	err := srv.Serve(ln)
+	if !errors.Is(err, http.ErrServerClosed) {
+		return err
 	}
+	<-stopped
+	return nil
 }
 
 // Match the phone's URL canonicalization, including case and default ports.

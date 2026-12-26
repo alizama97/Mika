@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">Traducir</string>
+    <string name="msg_translate_prompt">Traduce el texto citado al español.</string>
+    <string name="msg_calendar">Añadir al calendario</string>
+    <string name="msg_no_calendar">No se encontró una app de calendario</string>
+    <string name="msg_explain">Explicar paso a paso</string>
+    <string name="msg_explain_prompt">Explícame el texto citado paso a paso, como a un estudiante de programación. Si tiene código, explica qué hace cada parte.</string>
+    <string name="msg_bugs">Buscar errores</string>
+    <string name="msg_bugs_prompt">Busca errores en el texto o código citado. Explica cada uno y muestra cómo corregirlo.</string>
+    <string name="msg_quiz">Ponerme a prueba</string>
+    <string name="msg_quiz_prompt">Hazme 3 preguntas sobre el texto citado, de una en una, y corrige mis respuestas.</string>
+</resources>

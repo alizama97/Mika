@@ -2,9 +2,14 @@
 
 package com.wangzan101.mika.chat.ui
 
+import android.app.SearchManager
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.CalendarContract
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -232,11 +237,25 @@ internal fun MessageMenu(
     onBranchRetry: (() -> Unit)? = null,
     onSaveTask: (() -> Unit)? = null,
     onRead: (() -> Unit)? = null,
+    onShare: (() -> Unit)? = null,
+    onSearch: (() -> Unit)? = null,
+    onTranslate: (() -> Unit)? = null,
+    onCalendar: (() -> Unit)? = null,
+    onExplain: (() -> Unit)? = null,
+    onFindErrors: (() -> Unit)? = null,
+    onQuiz: (() -> Unit)? = null,
 ) {
     LongPressMenu(
         target.bounds, progress, pane = stringResource(R.string.chat_message_actions), tag = "message-menu",
         entries = buildList {
             add(MenuEntry(stringResource(R.string.chat_copy), MikaIcons.Copy, "message-menu-copy", onClick = onCopy))
+            onShare?.let { add(MenuEntry(stringResource(R.string.share), MikaIcons.Share, "message-menu-share", onClick = it)) }
+            onSearch?.let { add(MenuEntry(stringResource(R.string.web_search_action), MikaIcons.Search, "message-menu-search", onClick = it)) }
+            onTranslate?.let { add(MenuEntry(stringResource(R.string.msg_translate), MikaIcons.Quote, "message-menu-translate", onClick = it)) }
+            onCalendar?.let { add(MenuEntry(stringResource(R.string.msg_calendar), MikaIcons.New, "message-menu-calendar", onClick = it)) }
+            onExplain?.let { add(MenuEntry(stringResource(R.string.msg_explain), MikaIcons.SelectText, "message-menu-explain", onClick = it)) }
+            onFindErrors?.let { add(MenuEntry(stringResource(R.string.msg_bugs), MikaIcons.Terminal, "message-menu-bugs", onClick = it)) }
+            onQuiz?.let { add(MenuEntry(stringResource(R.string.msg_quiz), MikaIcons.Star, "message-menu-quiz", onClick = it)) }
             onRead?.let { add(MenuEntry(stringResource(R.string.voice_cap_tts), MikaIcons.Sound, "message-menu-read", onClick = it)) }
             add(MenuEntry(stringResource(R.string.chat_quote), MikaIcons.Quote, "message-menu-quote", onClick = onQuote))
             add(MenuEntry(stringResource(R.string.chat_select_text), MikaIcons.SelectText, "message-menu-select", onClick = onSelect))
@@ -267,6 +286,46 @@ internal fun Modifier.behindMenu(open: Boolean, progress: () -> Float): Modifier
 internal fun copyMessage(context: Context, text: String) {
     context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Mika", text))
     Toast.makeText(context, context.getString(R.string.chat_copied), Toast.LENGTH_SHORT).show()
+}
+
+/** Opens the system share sheet with the message as plain text. */
+internal fun shareMessage(context: Context, text: String) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+    context.startActivity(Intent.createChooser(send, null))
+}
+
+/** Longer messages do not work as a search query, so they get no search entry. */
+private const val MaxSearchQuery = 300
+
+/** The message as a one-line search query, or null when it is blank or too long. */
+internal fun webSearchQuery(text: String): String? =
+    text.replace(Regex("\\s+"), " ").trim().takeIf { it.isNotEmpty() && it.length <= MaxSearchQuery }
+
+/** Hands the query to the phone's web search, falling back to a search page in the browser. */
+internal fun searchWeb(context: Context, query: String) {
+    val search = Intent(Intent.ACTION_WEB_SEARCH).putExtra(SearchManager.QUERY, query)
+    val page = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?q=" + Uri.encode(query)))
+    try {
+        context.startActivity(search)
+    } catch (_: ActivityNotFoundException) {
+        try {
+            context.startActivity(page)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, context.getString(R.string.about_no_browser), Toast.LENGTH_SHORT).show()
+        }
+    }
+}
+
+/** Opens the calendar app's new event screen; the user picks the date and saves it there. */
+internal fun addToCalendar(context: Context, text: String) {
+    val insert = Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI)
+        .putExtra(CalendarContract.Events.TITLE, text.trim().lineSequence().first().take(60))
+        .putExtra(CalendarContract.Events.DESCRIPTION, text)
+    try {
+        context.startActivity(insert)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(context, context.getString(R.string.msg_no_calendar), Toast.LENGTH_SHORT).show()
+    }
 }
 
 /** 引用怎么念给读屏:「引用 Mika:……」「引用你的话:……」。 */

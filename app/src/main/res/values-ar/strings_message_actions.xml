@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="msg_translate">ترجمة</string>
+    <string name="msg_translate_prompt">ترجم النص المقتبس إلى العربية.</string>
+    <string name="msg_calendar">إضافة إلى التقويم</string>
+    <string name="msg_no_calendar">لم يُعثر على تطبيق تقويم</string>
+    <string name="msg_explain">شرح خطوة بخطوة</string>
+    <string name="msg_explain_prompt">اشرح النص المقتبس خطوة بخطوة لطالب برمجة. إذا احتوى على شيفرة فاشرح عمل كل جزء.</string>
+    <string name="msg_bugs">البحث عن أخطاء</string>
+    <string name="msg_bugs_prompt">ابحث عن الأخطاء في النص أو الشيفرة المقتبسة، واشرح كل خطأ وطريقة إصلاحه.</string>
+    <string name="msg_quiz">اختبرني</string>
+    <string name="msg_quiz_prompt">اطرح عليّ 3 أسئلة عن النص المقتبس، واحدًا تلو الآخر، وصحّح إجاباتي.</string>
+</resources>
